@@ -15,9 +15,8 @@ const app = createApp(
     process.env.CLIENT_ORIGIN
 );
 
-const server = app.listen(PORT, '127.0.0.1', () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`SafeHer API running on port ${PORT}`);
-    console.log(`http://127.0.0.1:${PORT}/api/health`);
 });
 
 server.on('error', (error) => {
