@@ -1,1 +1,16 @@
-
+services:
+  - type: web
+    name: safeher-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STORAGE
+        value: demo
+      - key: JWT_SECRET
+        generateValue: true
